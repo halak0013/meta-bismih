@@ -1,0 +1,19 @@
+# POKY_BBLAYERS_CONF_VERSION is increased each time build/conf/bblayers.conf
+# changes incompatibly
+POKY_BBLAYERS_CONF_VERSION = "2"
+
+BBPATH = "${TOPDIR}"
+BBFILES ?= ""
+
+B_WORKDIR = "/home/$USER/yocto-labs"
+
+BBLAYERS ?= " \
+  ${B_WORKDIR}/poky/meta \
+  ${B_WORKDIR}/poky/meta-poky \
+  ${B_WORKDIR}/poky/meta-yocto-bsp \
+  ${B_WORKDIR}/meta-arm/meta-arm \
+  ${B_WORKDIR}/meta-arm/meta-arm-toolchain \
+  ${B_WORKDIR}/meta-ti/meta-ti-bsp \
+  ${B_WORKDIR}/meta-ti/meta-beagle \
+  ${B_WORKDIR}/meta-bismih \
+  "

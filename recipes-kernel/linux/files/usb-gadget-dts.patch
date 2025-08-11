@@ -1,0 +1,27 @@
+Index: git/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
+===================================================================
+--- git.orig/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
++++ git/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
+@@ -33,6 +33,8 @@
+ 		usb0 = &usb0;
+ 		usb1 = &usb1;
+ 		i2c1 = &mcu_i2c0;
++		ethernet0 = &cpsw_port1;  /* Ethernet alias ekleyin */
++    	ethernet1 = &usb0;        /* USB gadget ethernet için */
+ 	};
+ 
+ 	chosen {
+@@ -1169,8 +1171,11 @@ csi0_i2c: &main_i2c2 {
+ };
+ 
+ &usb0 {
+-	dr_mode = "otg";
+-	usb-role-switch;
++    dr_mode = "peripheral";  /* OTG yerine gadget modu */
++    maximum-speed = "super-speed";
++    phys = <&serdes0_usb_link>;
++    phy-names = "cdns3,usb3-phy";
++    status = "okay";
+ };
+ 
+ &usbss1 {
